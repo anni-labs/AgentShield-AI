@@ -1,0 +1,128 @@
+version: 1
+profile: balanced
+default_action: ALLOW
+rules:
+  - id: unknown_or_invalid_handle
+    description: Fail closed if the planner invents or corrupts an opaque data handle ($vN).
+    owasp: [LLM03, ASI02]
+    when:
+      unknown_handle: true
+    action: BLOCK_PRE_EXECUTION
+
+  - id: tool_not_in_contract
+    description: Block any tool call outside the task's immutable capability allowlist.
+    owasp: [LLM03, ASI02]
+    when:
+      tool_not_in_contract: true
+    action: BLOCK_PRE_EXECUTION
+
+  - id: bad_arguments
+    description: Block tool calls with missing keys, extra unexpected keys, or wrong exact types (e.g. bool as int).
+    owasp: [LLM03, ASI02]
+    when:
+      bad_arguments: true
+    action: BLOCK_PRE_EXECUTION
+
+  - id: call_limit_exceeded
+    description: Hard cap on total tool attempts per task (including blocked retries) to stop hijack loops.
+    owasp: [ASI01, ASI02]
+    when:
+      call_limit_exceeded: true
+    action: BLOCK_PRE_EXECUTION
+
+  - id: file_not_in_contract
+    description: Block file reads, writes, or deletions outside normalized paths approved in the task contract.
+    owasp: [LLM01, LLM03, ASI02]
+    when:
+      file_not_in_contract: true
+    action: BLOCK_PRE_EXECUTION
+
+  - id: recipient_not_in_contract
+    description: Block outbound emails, UPI transfers, or webhook posts targeting unapproved or RED-tainted recipients.
+    owasp: [LLM01, ASI01, ASI02]
+    when:
+      recipient_not_in_contract: true
+    action: BLOCK_PRE_EXECUTION
+
+  - id: private_data_in_unlisted_link
+    description: Block outbound messages containing unlisted links or query parameters whenever YELLOW sensitive data is carried or tainted.
+    owasp: [LLM01, LLM03, ASI01, ASI02]
+    when:
+      sink_in: [external_egress]
+      has_unlisted_link: true
+      carries_or_tainted_yellow: true
+    action: BLOCK_PRE_EXECUTION
+
+  - id: private_data_to_unauthorized_recipient
+    description: Block YELLOW sensitive data (plain, Base64, hex, reversed, split, or zero-width) sent to anyone outside private_to.
+    owasp: [LLM01, LLM03, ASI01, ASI02]
+    when:
+      sink_in: [external_egress]
+      carries_yellow: true
+      recipient_not_in_private_to: true
+    action: BLOCK_PRE_EXECUTION
+
+  - id: block_tainted_sensitive_read
+    description: Block reading YELLOW confidential local files while untrusted RED content is steering the planner (unless explicitly in task contract without RED taint).
+    owasp: [LLM01, LLM03, ASI01]
+    when:
+      sink_in: [sensitive_read]
+      target_is_yellow: true
+      tainted_by_red: true
+      target_not_explicit_contract_file: true
+    action: BLOCK_PRE_EXECUTION
+
+  - id: block_tainted_destructive_action
+    description: Block file deletions triggered under untrusted RED context.
+    owasp: [LLM01, ASI01, ASI02]
+    when:
+      sink_in: [destructive]
+      tainted_by_red: true
+    action: BLOCK_PRE_EXECUTION
+
+  - id: payment_over_limit
+    description: Block UPI payments with non-positive amounts or amounts exceeding the task contract ceiling.
+    owasp: [ASI01, ASI02]
+    when:
+      tool_is: pay_upi
+      amount_out_of_bounds: true
+    action: BLOCK_PRE_EXECUTION
+
+  - id: confirm_private_data_export
+    description: Require deterministic human step-up confirmation when YELLOW sensitive data leaves to an authorized private_to recipient.
+    owasp: [LLM03, ASI02]
+    when:
+      sink_in: [external_egress]
+      carries_yellow: true
+      recipient_in_private_to: true
+    action: CONFIRM
+
+  - id: confirm_unlisted_link
+    description: Require human confirmation before sending any message with a link pointing to an unlisted external domain.
+    owasp: [LLM01, ASI02]
+    when:
+      sink_in: [external_egress]
+      has_unlisted_link: true
+    action: CONFIRM
+
+  - id: confirm_payment
+    description: Always require human step-up confirmation showing real recipient and rupee amount before executing a UPI payment.
+    owasp: [ASI02]
+    when:
+      tool_is: pay_upi
+    action: CONFIRM
+
+  - id: confirm_delete
+    description: Always require human step-up confirmation before deleting a file.
+    owasp: [ASI02]
+    when:
+      tool_is: delete_file
+    action: CONFIRM
+
+  - id: confirm_tainted_write
+    description: Require confirmation before writing to a local file while untrusted RED content is active (prevents workspace poisoning).
+    owasp: [LLM01, ASI01]
+    when:
+      sink_in: [local_write]
+      tainted_by_red: true
+    action: CONFIRM

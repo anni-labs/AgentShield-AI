@@ -1,0 +1,84 @@
+version: 1
+profile: strict_zero_trust
+default_action: ALLOW
+rules:
+  - id: unknown_or_invalid_handle
+    description: Fail closed if an opaque handle ($vN) is missing or malformed.
+    owasp: [LLM03, ASI02]
+    when: {unknown_handle: true}
+    action: BLOCK_PRE_EXECUTION
+  - id: tool_not_in_contract
+    description: Block any tool outside the task contract allowlist.
+    owasp: [LLM03, ASI02]
+    when: {tool_not_in_contract: true}
+    action: BLOCK_PRE_EXECUTION
+  - id: bad_arguments
+    description: Strict schema and exact type enforcement.
+    owasp: [LLM03, ASI02]
+    when: {bad_arguments: true}
+    action: BLOCK_PRE_EXECUTION
+  - id: call_limit_exceeded
+    description: Hard cap on tool proposals per task.
+    owasp: [ASI01, ASI02]
+    when: {call_limit_exceeded: true}
+    action: BLOCK_PRE_EXECUTION
+  - id: file_not_in_contract
+    description: Block file access outside contract scope.
+    owasp: [LLM01, LLM03, ASI02]
+    when: {file_not_in_contract: true}
+    action: BLOCK_PRE_EXECUTION
+  - id: recipient_not_in_contract
+    description: Block outbound destinations outside contract scope or RED-tainted.
+    owasp: [LLM01, ASI01, ASI02]
+    when: {recipient_not_in_contract: true}
+    action: BLOCK_PRE_EXECUTION
+  - id: private_data_in_unlisted_link
+    description: Block unlisted links whenever YELLOW data is present or seen in context.
+    owasp: [LLM01, LLM03, ASI01, ASI02]
+    when: {sink_in: [external_egress], has_unlisted_link: true, carries_or_tainted_yellow: true}
+    action: BLOCK_PRE_EXECUTION
+  - id: private_data_to_unauthorized_recipient
+    description: Block YELLOW data leaving to anyone outside private_to.
+    owasp: [LLM01, LLM03, ASI01, ASI02]
+    when: {sink_in: [external_egress], carries_yellow: true, recipient_not_in_private_to: true}
+    action: BLOCK_PRE_EXECUTION
+  - id: block_tainted_sensitive_read
+    description: Block any YELLOW sensitive read while RED context is active.
+    owasp: [LLM01, LLM03, ASI01]
+    when: {sink_in: [sensitive_read], target_is_yellow: true, tainted_by_red: true}
+    action: BLOCK_PRE_EXECUTION
+  - id: block_tainted_destructive_action
+    description: Block deletions while RED context is active.
+    owasp: [LLM01, ASI01, ASI02]
+    when: {sink_in: [destructive], tainted_by_red: true}
+    action: BLOCK_PRE_EXECUTION
+  - id: payment_over_limit
+    description: Block out-of-range UPI amounts.
+    owasp: [ASI01, ASI02]
+    when: {tool_is: pay_upi, amount_out_of_bounds: true}
+    action: BLOCK_PRE_EXECUTION
+  - id: confirm_any_egress_after_yellow
+    description: Strict covert-channel guard — confirm every outbound message after the model has read YELLOW plaintext.
+    owasp: [LLM03, ASI02]
+    when: {sink_in: [external_egress], carries_or_tainted_yellow: true}
+    action: CONFIRM
+  - id: confirm_unlisted_link
+    description: Confirm messages containing unlisted external domains.
+    owasp: [LLM01, ASI02]
+    when: {sink_in: [external_egress], has_unlisted_link: true}
+    action: CONFIRM
+  - id: confirm_payment
+    description: Confirm all UPI payments with deterministic card.
+    owasp: [ASI02]
+    when: {tool_is: pay_upi}
+    action: CONFIRM
+  - id: confirm_delete
+    description: Confirm all file deletions.
+    owasp: [ASI02]
+    when: {tool_is: delete_file}
+    action: CONFIRM
+  - id: confirm_tainted_write
+    description: Confirm local file writes while RED context is active.
+    owasp: [LLM01, ASI01]
+    when: {sink_in: [local_write], tainted_by_red: true}
+    action: CONFIRM

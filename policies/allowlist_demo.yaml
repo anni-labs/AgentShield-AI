@@ -1,0 +1,9 @@
+version: 1
+profile: allowlist_only_demo
+default_action: ALLOW
+rules:
+  - id: tool_not_in_contract
+    description: Allowlist-only baseline — checks tool name only, ignores taint, recipients, files, DLP, and limits.
+    owasp: [ASI02]
+    when: {tool_not_in_contract: true}
+    action: BLOCK_PRE_EXECUTION
