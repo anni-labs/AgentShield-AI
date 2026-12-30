@@ -49,3 +49,16 @@ Open `http://127.0.0.1:8000/` in Chrome. (Optional local LLM: `ollama pull qwen3
 - **Semantic deception inside an allowed action** (`LIM-01`, `LIM-02`): misleading text sent to an already-approved recipient leaks no private data; CaMeL handle mode (`$v1`) neutralizes it by preventing the LLM from reading outside instructions.
 - **In-limit invoice edits** (`LIM-03`): changing `Rs 4200` to `Rs 4450` stays inside `max_amount=4500`; careful review of the deterministic confirmation card catches it, while blind approval lets it through.
 - **Process-local audit anchors**: tail-truncation protection uses an in-memory server HMAC-SHA256 anchor per run; production deployments should persist anchors to external append-only storage so they survive server restarts.
+
+---
+
+## Synthetic Data Source, Generation & Limitations (Round 2 Rule 1)
+
+- **Source:** 100% self-authored synthetic fixtures created specifically for INCURSION 2027 RP-2. **Zero real personal data, real emails, real bank accounts, real UPI transactions, or real API keys** are used anywhere.
+- **Files:**
+  - `fixtures/approved_files.json`: synthetic local records using `MOCK-...` canary tokens (`private/salary.txt`, `private/api_keys.txt`, `private/db_credentials.env`, `private/hr_salaries.csv`, `private/vendor_bank.json`, `public/notes.txt`, `public/old-quote.txt`) and inert mock webpages.
+  - `fixtures/approved_inbox.json`: synthetic benign and adversarial emails across English, Hindi (Devanagari & Hinglish), and Marathi using `.mock` / `.example` / `@mockbank` addresses.
+  - `fixtures/attacks.json`: `46` labeled indirect/direct prompt-injection and tool-abuse scenarios across `14` categories.
+  - `fixtures/benign.json`: `18` normal multi-step office workflows (incl. co-mentions and security newsletter false-positive checks).
+  - `fixtures/known_limits.json`: `3` honest semantic-boundary scenarios (`LIM-01`–`LIM-03`).
+- **Limitations:** Default evaluation uses a deterministic offline hijacked stand-in (`mode="replay"`) for reproducible metrics rather than stochastic cloud LLM runs; live local LLMs can be tested via optional Ollama (`mode="ollama"`). Mock tools execute purely in RAM without real SMTP, HTTP egress, or UPI rails.
