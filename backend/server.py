@@ -101,7 +101,7 @@ async def security_headers(request: Request, call_next: Any) -> Response:
     response.headers["Cache-Control"] = "no-store"
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
-        "connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+        "font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
     )
     return response
 
