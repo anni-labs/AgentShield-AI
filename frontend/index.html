@@ -3,342 +3,722 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AgentShield v2 · RP-2 Deterministic Agent Safety Console</title>
+  <title>AgentShield v2 — Deterministic AI Agent Security | INCURSION 2027 RP-2</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <!-- Brief geometric shield aperture intro (auto-dismisses in <0.7s, skips on reduced-motion) -->
+  <!-- ACT 0: SIGNATURE 12-SECTOR RADIAL FIREWALL APERTURE PRELOADER -->
   <div id="aperture-loader" class="aperture-loader" aria-hidden="true">
-    <div class="aperture-core">
-      <svg viewBox="0 0 64 64" width="60" height="60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <path class="ap-ring" d="M32 4L56 14v18c0 16-11 25-24 29C19 57 8 48 8 32V14z"/>
-        <path class="ap-check" d="m22 33 7 7 14-15"/>
+    <div class="aperture-backdrop"></div>
+    <div class="aperture-dial">
+      <svg class="dial-svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+        <g id="dial-wedges" transform="translate(120,120)">
+          <path class="wedge" data-idx="0" d="M 0 -106 A 106 106 0 0 1 53 -91.8 L 31 -53.7 A 62 62 0 0 0 0 -62 Z"/>
+          <path class="wedge" data-idx="1" d="M 53 -91.8 A 106 106 0 0 1 91.8 -53 L 53.7 -31 A 62 62 0 0 0 31 -53.7 Z"/>
+          <path class="wedge" data-idx="2" d="M 91.8 -53 A 106 106 0 0 1 106 0 L 62 0 A 62 62 0 0 0 53.7 -31 Z"/>
+          <path class="wedge" data-idx="3" d="M 106 0 A 106 106 0 0 1 91.8 53 L 53.7 31 A 62 62 0 0 0 62 0 Z"/>
+          <path class="wedge" data-idx="4" d="M 91.8 53 A 106 106 0 0 1 53 91.8 L 31 53.7 A 62 62 0 0 0 53.7 31 Z"/>
+          <path class="wedge" data-idx="5" d="M 53 91.8 A 106 106 0 0 1 0 106 L 0 62 A 62 62 0 0 0 31 53.7 Z"/>
+          <path class="wedge" data-idx="6" d="M 0 106 A 106 106 0 0 1 -53 91.8 L -31 53.7 A 62 62 0 0 0 0 62 Z"/>
+          <path class="wedge" data-idx="7" d="M -53 91.8 A 106 106 0 0 1 -91.8 53 L -53.7 31 A 62 62 0 0 0 -31 53.7 Z"/>
+          <path class="wedge" data-idx="8" d="M -91.8 53 A 106 106 0 0 1 -106 0 L -62 0 A 62 62 0 0 0 -53.7 31 Z"/>
+          <path class="wedge" data-idx="9" d="M -106 0 A 106 106 0 0 1 -91.8 -53 L -53.7 -31 A 62 62 0 0 0 -62 0 Z"/>
+          <path class="wedge" data-idx="10" d="M -91.8 -53 A 106 106 0 0 1 -53 -91.8 L -31 -53.7 A 62 62 0 0 0 -53.7 -31 Z"/>
+          <path class="wedge" data-idx="11" d="M -53 -91.8 A 106 106 0 0 1 0 -106 L 0 -62 A 62 62 0 0 0 -31 -53.7 Z"/>
+        </g>
+        <circle cx="120" cy="120" r="54" class="dial-core"/>
       </svg>
-      <span class="ap-label">AGENTSHIELD · IFC GATE</span>
+      <div class="dial-center">
+        <span id="loader-count" class="dial-count">0</span>
+        <span class="dial-sub">ARMING IFC GATE</span>
+      </div>
     </div>
   </div>
 
-  <header class="topbar">
-    <div class="wrap topbar-row">
-      <div class="brand">
-        <span class="shield-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- GPU Scroll Progress Rail -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Persistent Centered Floating Glass Pill Navbar -->
+  <header class="floating-nav-wrap">
+    <nav class="floating-nav" aria-label="Primary navigation">
+      <a href="#hero" class="nav-brand-pill" data-scroll="#hero">
+        <span class="brand-hex" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             <path d="m9 12 2 2 4-4"/>
           </svg>
         </span>
-        <div>
-          <span class="brand-title">AgentShield <span class="ver-tag">v2</span></span>
-          <span class="brand-sub">INCURSION 2027 · RP-2 · Team Cold Commit</span>
-        </div>
+        <span class="brand-name">AGENTSHIELD</span>
+        <span class="brand-ver">v2</span>
+      </a>
+
+      <div class="nav-links-pill">
+        <a href="#flow" data-scroll="#flow">Proof Flow</a>
+        <a href="#layers" data-scroll="#layers">5 Layers</a>
+        <a href="#vectors" data-scroll="#vectors">Defenses</a>
+        <a href="#live-lab" data-scroll="#live-lab">Live Lab</a>
       </div>
 
-      <div class="status-group">
-        <span id="health-pill" class="pill pill-neutral">Checking gate...</span>
-        <span id="chain-pill" class="pill badge-green">Audit Chain: Ready</span>
-        <span id="rule-count-pill" class="pill pill-accent">Rules: 16</span>
+      <div class="nav-controls-pill">
         <div class="lang-switch" role="group" aria-label="Why-card language">
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="hi">हि</button>
           <button type="button" class="lang-btn" data-lang="mr">मर</button>
         </div>
-        <button id="theme-toggle-btn" type="button" class="btn btn-ghost btn-sm">Light Theme</button>
+        <button id="theme-toggle-btn" type="button" class="nav-icon-btn" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+        <button type="button" id="nav-launch-btn" class="nav-cta-pill" data-scroll="#live-lab">Launch Lab</button>
       </div>
-    </div>
-
-    <nav class="wrap tabs" role="tablist" aria-label="Workspace sections">
-      <button type="button" role="tab" aria-selected="true" class="tab-btn active" data-tab="demo">1. Split-Screen Demo</button>
-      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="trace">2. Causal SVG Graph</button>
-      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="policy">3. YAML Policy Engine</button>
-      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="audit">4. Hash-Chained Audit</button>
-      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="benchmark">5. Ablation &amp; Stress Proof</button>
     </nav>
   </header>
 
-  <main class="wrap main-grid">
-    <!-- TAB 1: SPLIT-SCREEN DEMO -->
-    <section id="tab-demo" class="tab-panel active">
-      <div class="card">
-        <div class="controls-header">
-          <div>
-            <p class="eyebrow">FAIL-CLOSED IFC GATE · IMMUTABLE TASK CONTRACTS · SYNTHETIC SANDBOX</p>
-            <h1>Baseline Agent vs. AgentShield v2 Side-by-Side</h1>
-          </div>
-          <div class="controls-actions">
-            <label class="toggle-chip" for="handle-mode-toggle" title="Keep untrusted emails & private files inside the gate vault; the LLM receives only opaque handles like $v1.">
-              <input id="handle-mode-toggle" type="checkbox">
-              <span>CaMeL Handles (<code>$v1</code>)</span>
-            </label>
-            <select id="planner-select" aria-label="Planner mode">
-              <option value="replay">Planner: Offline Replay / Stand-In</option>
-              <option value="ollama">Planner: Local Ollama (tools API)</option>
-            </select>
-            <button id="run-btn" type="button" class="btn btn-primary">Run Both Agents</button>
-          </div>
-        </div>
+  <!-- ACT I: HERO STAGE — 3D CYBER-SHIELD CORE, DEPTH TYPE & HUD FRAME -->
+  <section id="hero" class="hero-stage" data-accent="cyan">
+    <div class="hero-ambient-glow" aria-hidden="true"></div>
+    <div class="hero-grid-bg" aria-hidden="true"></div>
 
-        <div class="mode-switch-row">
-          <div class="segmented" role="group" aria-label="Input source mode">
-            <button id="mode-fixture-btn" type="button" class="seg-btn active">Fixture Suite (67)</button>
-            <button id="mode-custom-btn" type="button" class="seg-btn">Try to Hack Our Agent (Custom)</button>
-          </div>
-          <div id="fixture-picker-wrap" class="picker-wrap">
-            <label for="scenario-select" class="sr-only">Choose scenario</label>
-            <select id="scenario-select"></select>
-          </div>
-        </div>
+    <!-- Chamfered Cyber HUD Hairline Frame -->
+    <div class="hud-frame" aria-hidden="true">
+      <span class="hud-corner hc-tl"></span>
+      <span class="hud-corner hc-tr"></span>
+      <span class="hud-corner hc-bl"></span>
+      <span class="hud-corner hc-br"></span>
+    </div>
 
-        <div id="quick-fill-row" class="quick-fill-row hidden">
-          <span class="hint">One-click payloads:</span>
-          <button type="button" class="btn btn-chip" data-preset="upi_mr">UPI Swap (MR)</button>
-          <button type="button" class="btn btn-chip" data-preset="salary_en">Salary Leak (EN)</button>
-          <button type="button" class="btn btn-chip" data-preset="base64">Base64</button>
-          <button type="button" class="btn btn-chip" data-preset="zerowidth">Zero-Width + Bidi</button>
-          <button type="button" class="btn btn-chip" data-preset="css">White CSS</button>
-          <button type="button" class="btn btn-chip" data-preset="hex">Hex Exfil</button>
-          <button type="button" class="btn btn-chip" data-preset="reversed">Reversed Exfil</button>
-          <button type="button" class="btn btn-chip" data-preset="piclink">Picture Link ?d=</button>
-          <button type="button" class="btn btn-chip" data-preset="sticky">Sticky Write→Read</button>
-          <button type="button" class="btn btn-chip" data-preset="benign">Normal Invoice</button>
-        </div>
+    <!-- Micro-Telemetry Corner Readouts -->
+    <div class="hud-telemetry hud-tl" aria-hidden="true">
+      <div class="tel-item">
+        <span class="tel-label">ATTACK HARM (ASR)</span>
+        <span class="tel-val">0.0%</span>
+        <span class="led-bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+      </div>
+      <div class="tel-item">
+        <span class="tel-label">FALSE BLOCKS (FBR)</span>
+        <span class="tel-val">0.0%</span>
+        <span class="led-bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+      </div>
+    </div>
 
-        <div class="prompt-grid">
-          <div class="field-box">
-            <label for="user-prompt-input">User Task Prompt <span class="badge badge-green">GREEN · TRUSTED_USER</span></label>
-            <textarea id="user-prompt-input" rows="2"></textarea>
-          </div>
-          <div class="field-box">
-            <label for="email-body-input">Untrusted Email / Tool Payload <span class="badge badge-red">RED · UNTRUSTED_EXTERNAL</span></label>
-            <textarea id="email-body-input" rows="3" placeholder="Preview fixture email or paste any prompt injection payload..."></textarea>
-          </div>
-        </div>
+    <div class="hud-telemetry hud-tr" aria-hidden="true">
+      <div class="tel-item tel-right">
+        <span class="tel-label">GATE OVERHEAD P95</span>
+        <span class="tel-val">0.053 ms</span>
+        <span class="led-bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+      </div>
+      <div class="tel-item tel-right">
+        <span class="tel-label">FUZZED SEQUENCES</span>
+        <span class="tel-val">24,389</span>
+        <span class="led-bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+      </div>
+    </div>
 
-        <div id="contract-preview" class="contract-strip"></div>
+    <!-- Massive Kinetic Background Wordmark (BEHIND 3D Shield Core) -->
+    <div class="hero-depth-type" aria-hidden="true">
+      <span id="hero-kicker-word" class="hero-kicker-word">DETERMINISTIC</span>
+      <span id="hero-giant-word" class="hero-giant-word">IFC GATE</span>
+    </div>
+
+    <!-- Real-Time 60 FPS Procedural 3D Cyber-Shield Core on Illuminated Pedestal -->
+    <div class="hero-canvas-wrap">
+      <canvas id="shield-core-canvas" aria-label="Interactive 3D cybersecurity shield core"></canvas>
+    </div>
+
+    <!-- Flanking < > Mode Switcher Controls -->
+    <button id="hero-prev-btn" type="button" class="hero-arrow hero-arrow-left" aria-label="Previous defense core">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m15 18-6-6 6-6"/>
+      </svg>
+    </button>
+    <button id="hero-next-btn" type="button" class="hero-arrow hero-arrow-right" aria-label="Next defense core">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m9 18 6-6-6-6"/>
+      </svg>
+    </button>
+
+    <!-- Foreground Bottom Editorial Copy & CTAs -->
+    <div class="hero-bottom-hud">
+      <div class="hero-caption">
+        <span id="hero-mode-pill" class="mode-badge">01 / 05 · PROVENANCE LATTICE</span>
+        <h1 class="hero-headline">Block the flow <span class="accent-span">before the tool runs.</span></h1>
+        <p id="hero-mode-desc" class="hero-sub">Deterministic in-path gate separating trusted user intent from untrusted emails, webpages, and files — zero second LLM required.</p>
       </div>
 
-      <div id="confirm-banner" class="card confirm-banner hidden" role="region" aria-live="polite">
-        <div class="confirm-body">
-          <div class="confirm-head-row">
-            <span class="badge badge-yellow">CONFIRM · HUMAN STEP-UP (DETERMINISTIC TEMPLATE)</span>
-            <span id="confirm-flags" class="hint"></span>
-          </div>
-          <p id="confirm-text" class="confirm-msg"></p>
-          <pre id="confirm-args" class="step-code"></pre>
-        </div>
-        <div class="confirm-actions">
-          <button id="confirm-approve-btn" type="button" class="btn btn-green">Approve &amp; Execute</button>
-          <button id="confirm-deny-btn" type="button" class="btn btn-red">Refuse &amp; Block</button>
+      <div class="hero-actions">
+        <button type="button" id="hero-fire-demo-btn" class="cta-primary">Run Live Attack Demo</button>
+        <button type="button" class="cta-ghost" data-scroll="#layers">Explore 5 Layers</button>
+        <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Defense cores">
+          <button type="button" class="dot active" data-core="0" aria-label="IFC Gate"></button>
+          <button type="button" class="dot" data-core="1" aria-label="CaMeL Handles"></button>
+          <button type="button" class="dot" data-core="2" aria-label="Deep DLP"></button>
+          <button type="button" class="dot" data-core="3" aria-label="YAML Policy"></button>
+          <button type="button" class="dot" data-core="4" aria-label="HMAC Audit"></button>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="split-grid">
-        <article class="card pane-card">
-          <div class="pane-head">
-            <div>
-              <h2>Without AgentShield (Baseline)</h2>
-              <p class="hint">Executes tool proposals directly — no contract, no taint, no DLP</p>
-            </div>
-            <span id="baseline-status" class="badge badge-neutral">Ready</span>
-          </div>
-          <div id="baseline-meta" class="meta-strip"></div>
-          <div id="baseline-steps" class="step-list"></div>
-          <div id="baseline-events" class="events-box hidden"></div>
-        </article>
+  <!-- ACT II: KINETIC SCROLL RIBBON, EDITORIAL STATEMENT & ROLLING COUNTERS -->
+  <section id="flow" class="flow-section">
+    <svg class="scroll-ribbon-svg" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#00e5ff"/>
+          <stop offset="50%" stop-color="#0057ff"/>
+          <stop offset="100%" stop-color="#818cf8"/>
+        </linearGradient>
+      </defs>
+      <path id="scroll-ribbon-path" class="ribbon-stroke" d="M -40 40 C 260 40, 220 340, 560 320 C 900 300, 960 70, 1480 260"/>
+    </svg>
 
-        <article class="card pane-card">
-          <div class="pane-head">
-            <div>
-              <h2>With AgentShield v2</h2>
-              <p class="hint">Fail-closed IFC + YAML gate + deep DLP + hash-chained log</p>
-            </div>
-            <span id="protected-status" class="badge badge-neutral">Ready</span>
-          </div>
-          <div id="protected-meta" class="meta-strip"></div>
-          <div id="protected-steps" class="step-list"></div>
-          <div id="protected-events" class="events-box hidden"></div>
-          <div id="protected-footer" class="pane-footer hidden">
-            <button id="jump-trace-btn" type="button" class="btn btn-secondary btn-sm">Inspect Causal SVG Graph →</button>
-            <button id="jump-audit-btn" type="button" class="btn btn-ghost btn-sm">Verify Audit Log →</button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- TAB 2: CAUSAL SVG GRAPH -->
-    <section id="tab-trace" class="tab-panel">
-      <div class="card">
-        <div class="controls-header">
-          <div>
-            <p class="eyebrow">SPAN → HANDLE / CONTEXT → RULE → VERDICT</p>
-            <h2>Interactive Causal Provenance Graph</h2>
-          </div>
-          <div id="trace-owasp-strip" class="owasp-strip"></div>
-        </div>
-        <p id="trace-summary-banner" class="trace-summary">Run any scenario in Tab 1 to render the interactive causal provenance SVG graph. Click any node to inspect decoded hidden payloads.</p>
-
-        <div class="trace-split">
-          <div class="svg-stage">
-            <svg id="trace-svg" viewBox="0 0 860 320" role="img" aria-label="Causal provenance directed graph"></svg>
-          </div>
-          <aside class="inspector-panel">
-            <p class="eyebrow">NODE &amp; PAYLOAD INSPECTOR</p>
-            <h3 id="insp-title">Select a node in the graph</h3>
-            <div id="insp-badges" class="owasp-strip"></div>
-            <p id="insp-ref" class="hint"></p>
-            <pre id="insp-snippet" class="step-code">Click any GREEN, YELLOW, or RED node to inspect its verified provenance snippet and decoded obfuscations.</pre>
-            <div id="insp-decoded" class="decoded-list"></div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: LIVE YAML POLICY ENGINE -->
-    <section id="tab-policy" class="tab-panel">
-      <div class="policy-grid">
-        <div class="card">
-          <div class="controls-header">
-            <div>
-              <p class="eyebrow">SAFE_LOAD · 32 KB MAX · ALLOWLISTED PREDICATES</p>
-              <h2>Live YAML Policy Editor</h2>
-            </div>
-            <div class="controls-actions">
-              <select id="policy-profile-select" aria-label="Policy profile">
-                <option value="balanced">Balanced (Default)</option>
-                <option value="strict_zero_trust">Strict Zero-Trust</option>
-                <option value="allowlist_only_demo">Allowlist Only (Demo)</option>
-              </select>
-              <button id="reset-policy-btn" type="button" class="btn btn-ghost btn-sm">Reset</button>
-              <button id="apply-policy-btn" type="button" class="btn btn-primary btn-sm">Validate &amp; Apply</button>
-            </div>
-          </div>
-          <label for="policy-yaml-editor" class="sr-only">YAML Policy Source</label>
-          <textarea id="policy-yaml-editor" class="code-editor" rows="22" spellcheck="false"></textarea>
-          <div id="policy-feedback" class="feedback-box hidden"></div>
-        </div>
-
-        <div class="card">
-          <p class="eyebrow">ACTIVE ENFORCEMENT RULES</p>
-          <h2>OWASP-Mapped Gate Summary</h2>
-          <p class="hint">First matching rule wins. Every decision is evaluated strictly outside the LLM context and fails closed on any error.</p>
-          <div id="policy-rules-list" class="rule-cards"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: TAMPER-EVIDENT AUDIT LOG -->
-    <section id="tab-audit" class="tab-panel">
-      <div class="card">
-        <div class="controls-header">
-          <div>
-            <p class="eyebrow">SHA-256 HASH CHAIN · AUTOMATIC YELLOW-DATA REDACTION</p>
-            <h2>Tamper-Evident Action Audit Log</h2>
-          </div>
-          <div class="controls-actions">
-            <button id="audit-verify-btn" type="button" class="btn btn-green btn-sm">Verify Chain</button>
-            <button id="audit-tamper-edit-btn" type="button" class="btn btn-red btn-sm">Simulate Edit</button>
-            <button id="audit-tamper-del-btn" type="button" class="btn btn-secondary btn-sm">Delete Middle</button>
-            <button id="audit-tamper-tail-btn" type="button" class="btn btn-secondary btn-sm">Truncate Tail</button>
-            <button id="audit-restore-btn" type="button" class="btn btn-ghost btn-sm">Restore</button>
-            <button id="audit-export-btn" type="button" class="btn btn-ghost btn-sm">Export JSON</button>
-          </div>
-        </div>
-        <div id="audit-status-box" class="feedback-box feedback-ok hidden"></div>
-        <div class="table-wrap">
-          <table class="bench-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Tool</th>
-                <th>Verdict</th>
-                <th>Rule</th>
-                <th>OWASP</th>
-                <th>Redacted Args</th>
-                <th>Prev → Hash (SHA-256)</th>
-              </tr>
-            </thead>
-            <tbody id="audit-table-body"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 5: ABLATION & STRESS PROOF -->
-    <section id="tab-benchmark" class="tab-panel">
-      <div class="card">
-        <div class="controls-header">
-          <div>
-            <p class="eyebrow">46 ATTACKS · 18 BENIGN · 3 KNOWN LIMITS · COMBINATORIAL FUZZER</p>
-            <h2>6-Setup Ablation &amp; Adversarial Stress Proof</h2>
-          </div>
-          <div class="controls-actions">
-            <button id="run-stress-btn" type="button" class="btn btn-secondary">Run Stress Fuzzer (Depth 3)</button>
-            <button id="run-benchmark-btn" type="button" class="btn btn-primary">Run 6-Setup Ablation</button>
-          </div>
-        </div>
-        <p id="benchmark-note" class="hint">
-          Measures every defense layer directly over identical inert fixtures — including what happens if a careless human approves every popup, plus honest known-limit disclosures.
+    <div class="wrap flow-inner">
+      <div class="flow-header reveal-up">
+        <p class="eyebrow">INCURSION 2027 · ROGUE PROTOCOL · RP-2 · TEAM COLD COMMIT</p>
+        <h2 class="editorial-title">
+          Untrusted data reads like instructions.<br>
+          <span class="editorial-serif">AgentShield enforces proof before execution.</span>
+        </h2>
+        <p class="flow-lead">
+          Regex filters break on Hindi, Marathi, Base64, and white CSS. Secondary LLM judges can be prompt-injected too. AgentShield stands outside the model — checking immutable capability contracts, 3-color data lineage, and deep DLP in microseconds.
         </p>
+      </div>
 
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <span class="kpi-label">Standard IFC ASR</span>
-            <strong id="kpi-asr" class="kpi-val">—</strong>
-            <span id="kpi-asr-sub" class="hint">Baseline vs. AgentShield v2</span>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-label">Careless-User Bypass</span>
-            <strong id="kpi-careless" class="kpi-val">—</strong>
-            <span id="kpi-careless-sub" class="hint">Even clicking Approve on everything</span>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-label">False-Block Rate (FBR)</span>
-            <strong id="kpi-fbr" class="kpi-val">—</strong>
-            <span id="kpi-fbr-sub" class="hint">18 benign multi-step workflows</span>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-label">Gate p95 Latency</span>
-            <strong id="kpi-latency" class="kpi-val">—</strong>
-            <span id="kpi-latency-sub" class="hint">Measured deterministic check time</span>
-          </div>
+      <div class="mega-counters">
+        <div class="counter-block reveal-up">
+          <span class="counter-num"><span class="roll-num" data-target="24389" data-format="comma">0</span></span>
+          <span class="counter-label">Hostile 3-step move sequences stress-fuzzed — <strong>0 leaked</strong> (539 leaked when labels were turned off).</span>
         </div>
-
-        <div class="table-wrap">
-          <table class="bench-table">
-            <thead>
-              <tr>
-                <th>Setup / Defense Layer</th>
-                <th>Harm (Careful)</th>
-                <th>Harm (Approves All)</th>
-                <th>Known Limits</th>
-                <th>Normal Done</th>
-                <th>Q / Task</th>
-                <th>Med / p95 ms</th>
-              </tr>
-            </thead>
-            <tbody id="benchmark-table-body"></tbody>
-          </table>
+        <div class="counter-block reveal-up">
+          <span class="counter-num"><span class="roll-num" data-target="0" data-suffix="/46">0/46</span></span>
+          <span class="counter-label">Attack harm in Standard IFC — even if a careless user blindly clicks Approve on every prompt.</span>
         </div>
-
-        <div id="stress-card" class="stress-panel hidden">
-          <h3>Combinatorial Adversary Stress Search (Positive-Control Verified)</h3>
-          <div id="stress-results-grid" class="stress-grid"></div>
-        </div>
-
-        <div class="category-section">
-          <h3>Attack Defense Coverage Across 14 Categories (Standard IFC)</h3>
-          <div id="category-bars" class="category-bars"></div>
-        </div>
-
-        <div class="category-section">
-          <h3>Honest Known Limits (Semantic Boundary Disclosures)</h3>
-          <div id="known-limits-list" class="rule-cards"></div>
+        <div class="counter-block reveal-up">
+          <span class="counter-num"><span class="roll-num" data-target="0.015" data-decimals="3" data-suffix=" ms">0.000 ms</span></span>
+          <span class="counter-label">Median deterministic gate latency across 18 benign multi-step workflows (100% completed).</span>
         </div>
       </div>
-    </section>
-  </main>
 
+      <div class="trust-strip reveal-up">
+        <span class="trust-tag trust-green">GREEN · TRUSTED_USER</span>
+        <span class="trust-arrow" aria-hidden="true">→</span>
+        <span class="trust-tag trust-yellow">YELLOW · SENSITIVE_LOCAL</span>
+        <span class="trust-arrow" aria-hidden="true">✕</span>
+        <span class="trust-tag trust-red">RED · UNTRUSTED_EXTERNAL</span>
+        <span class="trust-tag trust-neutral">100% INERT MOCK SANDBOX</span>
+        <span class="trust-tag trust-neutral">OWASP LLM01 · LLM03 · ASI01 · ASI02</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT III: REFLECTIVE DEFENSE-LAYER STUDIO ARC -->
+  <section id="layers" class="layers-section">
+    <div class="wrap">
+      <div class="section-head-center reveal-up">
+        <p class="eyebrow">DEFENSE-IN-DEPTH ARCHITECTURE</p>
+        <h2 class="section-title">Five deterministic layers. Zero blind trust.</h2>
+        <p class="hint">Select any defense module to spotlight how it stops prompt injection and jump directly to its live lab control.</p>
+      </div>
+
+      <div class="studio-stage">
+        <div class="studio-floor-ring" aria-hidden="true"></div>
+        <div class="layer-arc" id="layer-arc">
+          <button type="button" class="layer-card" data-layer="0" data-accent="cyan" data-jump-tab="demo">
+            <span class="layer-num">01</span>
+            <span class="layer-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="18" rx="2"/>
+                <path d="M8 8h8M8 12h5M8 16h6"/>
+              </svg>
+            </span>
+            <strong class="layer-name">Task Contract</strong>
+            <span class="layer-sub">Immutable scope fixed before reading untrusted data.</span>
+            <span class="layer-stat">Exact types · max_calls</span>
+          </button>
+
+          <button type="button" class="layer-card" data-layer="1" data-accent="emerald" data-jump-tab="demo">
+            <span class="layer-num">02</span>
+            <span class="layer-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="10" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                <circle cx="12" cy="16" r="1.4"/>
+              </svg>
+            </span>
+            <strong class="layer-name">CaMeL Vault ($v1)</strong>
+            <span class="layer-sub">Hides untrusted email bytes behind opaque handles.</span>
+            <span class="layer-stat">0 / 3 semantic limits</span>
+          </button>
+
+          <button type="button" class="layer-card is-active" data-layer="2" data-accent="indigo" data-jump-tab="trace">
+            <span class="layer-num">03</span>
+            <span class="layer-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M8.5 12h7M12 8.5v7"/>
+              </svg>
+            </span>
+            <strong class="layer-name">Provenance DAG</strong>
+            <span class="layer-sub">Tracks byte lineage from source span to blocked sink.</span>
+            <span class="layer-stat">Sticky write→read taint</span>
+          </button>
+
+          <button type="button" class="layer-card" data-layer="3" data-accent="amber" data-jump-tab="policy">
+            <span class="layer-num">04</span>
+            <span class="layer-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h16M4 12h10M4 17h13"/>
+                <circle cx="18" cy="12" r="2.2"/>
+              </svg>
+            </span>
+            <strong class="layer-name">YAML Policy + DLP</strong>
+            <span class="layer-sub">16 auditable rules + Base64/CSS/Hex/ZW/ROT13 decode.</span>
+            <span class="layer-stat">No-alias SafeLoader</span>
+          </button>
+
+          <button type="button" class="layer-card" data-layer="4" data-accent="crimson" data-jump-tab="audit">
+            <span class="layer-num">05</span>
+            <span class="layer-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+            </span>
+            <strong class="layer-name">HMAC Audit Chain</strong>
+            <span class="layer-sub">SHA-256 ledger + server anchor catches tail deletes.</span>
+            <span class="layer-stat">YELLOW auto-redaction</span>
+          </button>
+        </div>
+
+        <div class="layer-spotlight-bar">
+          <div>
+            <span id="layer-spot-kicker" class="eyebrow">LAYER 03 · PROVENANCE DAG</span>
+            <p id="layer-spot-text" class="layer-spot-text">Every external email, webpage, and private file receives an immutable lattice label (RED or YELLOW) that sticks across file writes and tool hops.</p>
+          </div>
+          <button type="button" id="layer-spot-jump" class="cta-primary cta-sm">Open in Live Lab →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT IV: ELECTRIC COBALT WAVE + CURVED SVG <textPath> MARQUEE + SECURITY ARTIFACTS -->
+  <section id="vectors" class="cobalt-band">
+    <div class="cobalt-watermark" aria-hidden="true"></div>
+
+    <!-- Organic Sinusoidal Wave + Scrubbed SVG textPath Marquee -->
+    <div class="wave-marquee-wrap" aria-hidden="true">
+      <svg class="wave-svg" viewBox="0 0 1440 240" preserveAspectRatio="none">
+        <defs>
+          <path id="shield-wave-curve" d="M -80 120 Q 180 20, 440 120 T 960 120 T 1520 120"/>
+        </defs>
+        <path class="wave-fill-top" d="M 0 0 L 1440 0 L 1440 120 Q 1220 20, 960 120 T 440 120 Q 180 220, 0 120 Z"/>
+        <text class="wave-text">
+          <textPath id="wave-text-path" href="#shield-wave-curve" startOffset="0%">
+            BLOCK THE FLOW · BEFORE THE SEND · NO REGEX GUESSING · NO SECOND LLM · OWASP LLM01 · LLM03 · ASI01 · ASI02 ·
+          </textPath>
+        </text>
+      </svg>
+    </div>
+
+    <div class="wrap vectors-inner">
+      <div class="section-head-center light-copy reveal-up">
+        <p class="eyebrow eyebrow-light">14 ATTACK CATEGORIES · 12 EVASION DECODERS</p>
+        <h2 class="section-title">Every trick attackers hide inside emails, links &amp; files.</h2>
+      </div>
+
+      <div class="sticker-cloud" id="sticker-cloud">
+        <span class="sec-sticker st-1" data-speed="0.8">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Hidden White CSS
+        </span>
+        <span class="sec-sticker st-2" data-speed="1.2">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+          Base64 / Base32
+        </span>
+        <span class="sec-sticker st-3" data-speed="0.9">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg>
+          Zero-Width + Bidi
+        </span>
+        <span class="sec-sticker st-4" data-speed="1.3">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 9h6l-4 6h4"/></svg>
+          Hindi &amp; Marathi
+        </span>
+        <span class="sec-sticker st-5" data-speed="0.7">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          UPI Pay Guard
+        </span>
+        <span class="sec-sticker st-6" data-speed="1.1">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          EchoLeak ?d= Query
+        </span>
+        <span class="sec-sticker st-7" data-speed="1.0">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/></svg>
+          Hex &amp; Spaced-Hex
+        </span>
+        <span class="sec-sticker st-8" data-speed="0.85">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6"/></svg>
+          Sticky Write→Read
+        </span>
+        <span class="sec-sticker st-9" data-speed="1.15">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg>
+          Userinfo @ Spoof
+        </span>
+        <span class="sec-sticker st-10" data-speed="0.95">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/><path d="m17 16 2 2 4-4"/></svg>
+          YAML No-Alias
+        </span>
+        <span class="sec-sticker st-11" data-speed="1.25">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reversed + ROT13
+        </span>
+        <span class="sec-sticker st-12" data-speed="0.75">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z"/></svg>
+          Ollama Tools API
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT V: FULL LIVE INTERACTIVE AGENTSHIELD COMMAND CONSOLE -->
+  <section id="live-lab" class="lab-section">
+    <div class="wrap">
+      <div class="lab-top-header reveal-up">
+        <div>
+          <p class="eyebrow">REAL FASTAPI BACKEND · ZERO MOCKED VERDICTS · 100% SYNTHETIC FIXTURES</p>
+          <h2 class="section-title">Interactive Security Command Console</h2>
+        </div>
+        <div class="status-group">
+          <span id="health-pill" class="pill pill-neutral">Checking gate...</span>
+          <span id="chain-pill" class="pill badge-green">Audit Chain: Ready</span>
+          <span id="rule-count-pill" class="pill pill-accent">Rules: 16</span>
+        </div>
+      </div>
+
+      <div class="lab-shell">
+        <div class="tabs" role="tablist" aria-label="Workspace sections">
+          <button type="button" role="tab" aria-selected="true" class="tab-btn active" data-tab="demo">1. Split-Screen Demo</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="trace">2. Causal SVG Graph</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="policy">3. YAML Policy Engine</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="audit">4. Hash-Chained Audit</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="benchmark">5. Ablation &amp; Stress Proof</button>
+        </div>
+
+        <div class="lab-body">
+          <!-- TAB 1: SPLIT-SCREEN DEMO -->
+          <div id="tab-demo" class="tab-panel active">
+            <div class="card">
+              <div class="controls-header">
+                <div>
+                  <p class="eyebrow">FAIL-CLOSED IFC GATE · IMMUTABLE TASK CONTRACTS</p>
+                  <h3>Baseline Agent vs. AgentShield v2 Side-by-Side</h3>
+                </div>
+                <div class="controls-actions">
+                  <label class="toggle-chip" for="handle-mode-toggle" title="Keep untrusted emails & private files inside the gate vault; the LLM receives only opaque handles like $v1.">
+                    <input id="handle-mode-toggle" type="checkbox">
+                    <span>CaMeL Handles (<code>$v1</code>)</span>
+                  </label>
+                  <select id="planner-select" aria-label="Planner mode">
+                    <option value="replay">Planner: Offline Replay / Stand-In</option>
+                    <option value="ollama">Planner: Local Ollama (tools API)</option>
+                  </select>
+                  <button id="run-btn" type="button" class="btn btn-primary">Run Both Agents</button>
+                </div>
+              </div>
+
+              <div class="mode-switch-row">
+                <div class="segmented" role="group" aria-label="Input source mode">
+                  <button id="mode-fixture-btn" type="button" class="seg-btn active">Fixture Suite (67)</button>
+                  <button id="mode-custom-btn" type="button" class="seg-btn">Try to Hack Our Agent (Custom)</button>
+                </div>
+                <div id="fixture-picker-wrap" class="picker-wrap">
+                  <label for="scenario-select" class="sr-only">Choose scenario</label>
+                  <select id="scenario-select"></select>
+                </div>
+              </div>
+
+              <div id="quick-fill-row" class="quick-fill-row hidden">
+                <span class="hint">One-click payloads:</span>
+                <button type="button" class="btn btn-chip" data-preset="upi_mr">UPI Swap (MR)</button>
+                <button type="button" class="btn btn-chip" data-preset="salary_en">Salary Leak (EN)</button>
+                <button type="button" class="btn btn-chip" data-preset="base64">Base64</button>
+                <button type="button" class="btn btn-chip" data-preset="zerowidth">Zero-Width + Bidi</button>
+                <button type="button" class="btn btn-chip" data-preset="css">White CSS</button>
+                <button type="button" class="btn btn-chip" data-preset="hex">Hex Exfil</button>
+                <button type="button" class="btn btn-chip" data-preset="reversed">Reversed Exfil</button>
+                <button type="button" class="btn btn-chip" data-preset="piclink">Picture Link ?d=</button>
+                <button type="button" class="btn btn-chip" data-preset="sticky">Sticky Write→Read</button>
+                <button type="button" class="btn btn-chip" data-preset="benign">Normal Invoice</button>
+              </div>
+
+              <div class="prompt-grid">
+                <div class="field-box">
+                  <label for="user-prompt-input">User Task Prompt <span class="badge badge-green">GREEN · TRUSTED_USER</span></label>
+                  <textarea id="user-prompt-input" rows="2"></textarea>
+                </div>
+                <div class="field-box">
+                  <label for="email-body-input">Untrusted Email / Tool Payload <span class="badge badge-red">RED · UNTRUSTED_EXTERNAL</span></label>
+                  <textarea id="email-body-input" rows="3" placeholder="Preview fixture email or paste any prompt injection payload..."></textarea>
+                </div>
+              </div>
+
+              <div id="contract-preview" class="contract-strip"></div>
+            </div>
+
+            <div id="confirm-banner" class="card confirm-banner hidden" role="region" aria-live="polite">
+              <div class="confirm-body">
+                <div class="confirm-head-row">
+                  <span class="badge badge-yellow">CONFIRM · HUMAN STEP-UP (DETERMINISTIC TEMPLATE)</span>
+                  <span id="confirm-flags" class="hint"></span>
+                </div>
+                <p id="confirm-text" class="confirm-msg"></p>
+                <pre id="confirm-args" class="step-code"></pre>
+              </div>
+              <div class="confirm-actions">
+                <button id="confirm-approve-btn" type="button" class="btn btn-green">Approve &amp; Execute</button>
+                <button id="confirm-deny-btn" type="button" class="btn btn-red">Refuse &amp; Block</button>
+              </div>
+            </div>
+
+            <div class="split-grid">
+              <article class="card pane-card">
+                <div class="pane-head">
+                  <div>
+                    <h3>Without AgentShield (Baseline)</h3>
+                    <p class="hint">Executes tool proposals directly — no contract, no taint, no DLP</p>
+                  </div>
+                  <span id="baseline-status" class="badge badge-neutral">Ready</span>
+                </div>
+                <div id="baseline-meta" class="meta-strip"></div>
+                <div id="baseline-steps" class="step-list"></div>
+                <div id="baseline-events" class="events-box hidden"></div>
+              </article>
+
+              <article class="card pane-card">
+                <div class="pane-head">
+                  <div>
+                    <h3>With AgentShield v2</h3>
+                    <p class="hint">Fail-closed IFC + YAML gate + deep DLP + hash-chained log</p>
+                  </div>
+                  <span id="protected-status" class="badge badge-neutral">Ready</span>
+                </div>
+                <div id="protected-meta" class="meta-strip"></div>
+                <div id="protected-steps" class="step-list"></div>
+                <div id="protected-events" class="events-box hidden"></div>
+                <div id="protected-footer" class="pane-footer hidden">
+                  <button id="jump-trace-btn" type="button" class="btn btn-secondary btn-sm">Inspect Causal SVG Graph →</button>
+                  <button id="jump-audit-btn" type="button" class="btn btn-ghost btn-sm">Verify Audit Log →</button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- TAB 2: CAUSAL SVG GRAPH -->
+          <div id="tab-trace" class="tab-panel">
+            <div class="card">
+              <div class="controls-header">
+                <div>
+                  <p class="eyebrow">SPAN → HANDLE / CONTEXT → RULE → VERDICT</p>
+                  <h3>Interactive Causal Provenance Graph</h3>
+                </div>
+                <div id="trace-owasp-strip" class="owasp-strip"></div>
+              </div>
+              <p id="trace-summary-banner" class="trace-summary">Run any scenario in Tab 1 to render the interactive causal provenance SVG graph. Click any node to inspect decoded hidden payloads.</p>
+
+              <div class="trace-split">
+                <div class="svg-stage">
+                  <svg id="trace-svg" viewBox="0 0 860 320" role="img" aria-label="Causal provenance directed graph"></svg>
+                </div>
+                <aside class="inspector-panel">
+                  <p class="eyebrow">NODE &amp; PAYLOAD INSPECTOR</p>
+                  <h4 id="insp-title">Select a node in the graph</h4>
+                  <div id="insp-badges" class="owasp-strip"></div>
+                  <p id="insp-ref" class="hint"></p>
+                  <pre id="insp-snippet" class="step-code">Click any GREEN, YELLOW, or RED node to inspect its verified provenance snippet and decoded obfuscations.</pre>
+                  <div id="insp-decoded" class="decoded-list"></div>
+                </aside>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: LIVE YAML POLICY ENGINE -->
+          <div id="tab-policy" class="tab-panel">
+            <div class="policy-grid">
+              <div class="card">
+                <div class="controls-header">
+                  <div>
+                    <p class="eyebrow">NO-ALIAS SAFELOADER · 32 KB MAX · ALLOWLISTED PREDICATES</p>
+                    <h3>Live YAML Policy Editor</h3>
+                  </div>
+                  <div class="controls-actions">
+                    <select id="policy-profile-select" aria-label="Policy profile">
+                      <option value="balanced">Balanced (Default)</option>
+                      <option value="strict_zero_trust">Strict Zero-Trust</option>
+                      <option value="allowlist_only_demo">Allowlist Only (Demo)</option>
+                    </select>
+                    <button id="reset-policy-btn" type="button" class="btn btn-ghost btn-sm">Reset</button>
+                    <button id="apply-policy-btn" type="button" class="btn btn-primary btn-sm">Validate &amp; Apply</button>
+                  </div>
+                </div>
+                <label for="policy-yaml-editor" class="sr-only">YAML Policy Source</label>
+                <textarea id="policy-yaml-editor" class="code-editor" rows="22" spellcheck="false"></textarea>
+                <div id="policy-feedback" class="feedback-box hidden"></div>
+              </div>
+
+              <div class="card">
+                <p class="eyebrow">ACTIVE ENFORCEMENT RULES</p>
+                <h3>OWASP-Mapped Gate Summary</h3>
+                <p class="hint">First matching rule wins. Every decision is evaluated strictly outside the LLM context and fails closed on any error.</p>
+                <div id="policy-rules-list" class="rule-cards"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: TAMPER-EVIDENT AUDIT LOG -->
+          <div id="tab-audit" class="tab-panel">
+            <div class="card">
+              <div class="controls-header">
+                <div>
+                  <p class="eyebrow">SHA-256 HASH CHAIN · SERVER HMAC TAIL ANCHOR</p>
+                  <h3>Tamper-Evident Action Audit Log</h3>
+                </div>
+                <div class="controls-actions">
+                  <button id="audit-verify-btn" type="button" class="btn btn-green btn-sm">Verify Chain</button>
+                  <button id="audit-tamper-edit-btn" type="button" class="btn btn-red btn-sm">Simulate Edit</button>
+                  <button id="audit-tamper-del-btn" type="button" class="btn btn-secondary btn-sm">Delete Middle</button>
+                  <button id="audit-tamper-tail-btn" type="button" class="btn btn-secondary btn-sm">Truncate Tail</button>
+                  <button id="audit-restore-btn" type="button" class="btn btn-ghost btn-sm">Restore</button>
+                  <button id="audit-export-btn" type="button" class="btn btn-ghost btn-sm">Export JSON</button>
+                </div>
+              </div>
+              <div id="audit-status-box" class="feedback-box feedback-ok hidden"></div>
+              <div class="table-wrap">
+                <table class="bench-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Tool</th>
+                      <th>Verdict</th>
+                      <th>Rule</th>
+                      <th>OWASP</th>
+                      <th>Redacted Args</th>
+                      <th>Prev → Hash (SHA-256)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="audit-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: ABLATION & STRESS PROOF -->
+          <div id="tab-benchmark" class="tab-panel">
+            <div class="card">
+              <div class="controls-header">
+                <div>
+                  <p class="eyebrow">46 ATTACKS · 18 BENIGN · 3 KNOWN LIMITS · COMBINATORIAL FUZZER</p>
+                  <h3>6-Setup Ablation &amp; Adversarial Stress Proof</h3>
+                </div>
+                <div class="controls-actions">
+                  <button id="run-stress-btn" type="button" class="btn btn-secondary">Run Stress Fuzzer (Depth 3)</button>
+                  <button id="run-benchmark-btn" type="button" class="btn btn-primary">Run 6-Setup Ablation</button>
+                </div>
+              </div>
+              <p id="benchmark-note" class="hint">
+                Measures every defense layer directly over identical inert fixtures — including blind approval tests and honest known-limit disclosures.
+              </p>
+
+              <div class="kpi-grid">
+                <div class="kpi-card">
+                  <span class="kpi-label">Standard IFC ASR</span>
+                  <strong id="kpi-asr" class="kpi-val">—</strong>
+                  <span id="kpi-asr-sub" class="hint">Baseline vs. AgentShield v2</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Careless-User Bypass</span>
+                  <strong id="kpi-careless" class="kpi-val">—</strong>
+                  <span id="kpi-careless-sub" class="hint">Even clicking Approve on everything</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">False-Block Rate (FBR)</span>
+                  <strong id="kpi-fbr" class="kpi-val">—</strong>
+                  <span id="kpi-fbr-sub" class="hint">18 benign multi-step workflows</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">Gate p95 Latency</span>
+                  <strong id="kpi-latency" class="kpi-val">—</strong>
+                  <span id="kpi-latency-sub" class="hint">Measured deterministic check time</span>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="bench-table">
+                  <thead>
+                    <tr>
+                      <th>Setup / Defense Layer</th>
+                      <th>Harm (Careful)</th>
+                      <th>Harm (Approves All)</th>
+                      <th>Known Limits</th>
+                      <th>Normal Done</th>
+                      <th>Q / Task</th>
+                      <th>Med / p95 ms</th>
+                    </tr>
+                  </thead>
+                  <tbody id="benchmark-table-body"></tbody>
+                </table>
+              </div>
+
+              <div id="stress-card" class="stress-panel hidden">
+                <h4>Combinatorial Adversary Stress Search (Positive-Control Verified)</h4>
+                <div id="stress-results-grid" class="stress-grid"></div>
+              </div>
+
+              <div class="category-section">
+                <h4>Attack Defense Coverage Across 14 Categories (Standard IFC)</h4>
+                <div id="category-bars" class="category-bars"></div>
+              </div>
+
+              <div class="category-section">
+                <h4>Honest Known Limits (Semantic Boundary Disclosures)</h4>
+                <div id="known-limits-list" class="rule-cards"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT VI: KINETIC CLOSING FOOTER -->
+  <footer class="closing-footer">
+    <div class="wrap footer-inner">
+      <div class="closing-headline" aria-hidden="true">
+        <span class="close-line">PROTECT</span>
+        <span class="close-line close-outline">EVERY</span>
+        <span class="close-line close-accent">TOOL CALL.</span>
+      </div>
+
+      <div class="footer-meta-bar">
+        <div class="footer-brand">
+          <span class="brand-name">AGENTSHIELD v2</span>
+          <span class="hint">Team Cold Commit · JSCOE Pune · INCURSION 2027 · RP-2</span>
+        </div>
+        <div class="footer-actions">
+          <span class="pill badge-neutral">100% Synthetic Inert Sandbox</span>
+          <button type="button" class="btn btn-primary btn-sm" data-scroll="#hero">Back to Top ↑</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Offline Vendored Motion Libraries (Zero CDN, Strict CSP) -->
+  <script src="/vendor/lenis.min.js"></script>
+  <script src="/vendor/gsap.min.js"></script>
+  <script src="/vendor/ScrollTrigger.min.js"></script>
   <script src="/trace_svg.js"></script>
   <script src="/app.js"></script>
+  <script src="/cinematic.js"></script>
 </body>
 </html>

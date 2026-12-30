@@ -601,18 +601,7 @@
     syncScenarioInputs();
   }
 
-  function dismissLoader() {
-    var loader = document.getElementById("aperture-loader");
-    if (!loader) return;
-    loader.classList.add("done");
-    window.setTimeout(function () { loader.classList.add("hidden"); }, 350);
-  }
-
   async function init() {
-    window.setTimeout(dismissLoader, 580);
-    var loader = document.getElementById("aperture-loader");
-    if (loader) loader.addEventListener("click", dismissLoader);
-
     var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab-btn"));
     tabBtns.forEach(function (btn, idx) {
       btn.addEventListener("click", function () { setActiveTab(btn.getAttribute("data-tab")); });
@@ -641,9 +630,12 @@
       });
     });
     document.getElementById("theme-toggle-btn").addEventListener("click", function () {
+      var btn = document.getElementById("theme-toggle-btn");
       var nxt = (document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", nxt);
-      document.getElementById("theme-toggle-btn").textContent = nxt === "dark" ? "Light Theme" : "Dark Theme";
+      var lbl = nxt === "dark" ? "Switch Live Lab to Light Theme" : "Switch Live Lab to Dark Theme";
+      btn.setAttribute("aria-label", lbl);
+      btn.setAttribute("title", lbl);
     });
     document.getElementById("mode-fixture-btn").addEventListener("click", function () { setInputMode("fixture"); });
     document.getElementById("mode-custom-btn").addEventListener("click", function () { setInputMode("custom"); });
